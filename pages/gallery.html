@@ -94,7 +94,7 @@
 
     <section class="section">
       <div class="container">
-        <div class="gallery-filters reveal">
+        <div class="gallery-filters reveal" id="gallery-filters" role="tablist" aria-label="गॅलरी प्रकार">
           <button class="filter-btn active" data-filter="all">सर्व (All)</button>
           <button class="filter-btn" data-filter="doors">Doors</button>
           <button class="filter-btn" data-filter="frames">Door Frames</button>
@@ -103,15 +103,17 @@
         <div class="gallery-grid" id="dynamic-gallery">
           <!-- Images will be loaded dynamically via gallery.js reading data/gallery.csv -->
         </div>
+        <p id="gallery-empty-state" class="gallery-empty-state" hidden>या प्रकारात अद्याप कोणतेही फोटो नाहीत. (No images in this category yet.)</p>
 
         <!-- Admin Action Bar (Hidden by Default) -->
         <div id="admin-bar" class="admin-bar" style="display: none;">
           <div class="admin-bar-inner">
             <span class="admin-badge">Admin Mode Active</span>
-            <button id="admin-add-btn" class="btn btn-outline" style="border-color:var(--white); color:var(--white);">+
-              Add Image</button>
-            <button id="admin-exit-btn" class="btn btn-primary"
-              style="background:var(--error); color:var(--white);">Exit Admin</button>
+            <div class="admin-bar-actions">
+              <button id="admin-add-cat-btn" class="btn btn-outline admin-bar-btn">+ Add Category</button>
+              <button id="admin-add-btn" class="btn btn-outline admin-bar-btn">+ Add Image</button>
+              <button id="admin-exit-btn" class="btn btn-primary admin-bar-btn admin-bar-exit">Exit Admin</button>
+            </div>
           </div>
         </div>
       </div>

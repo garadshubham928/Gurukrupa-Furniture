@@ -1612,20 +1612,50 @@ p {
   }
 
   /* --- Admin bar at bottom --- */
+  body.admin-active {
+    padding-bottom: 132px;
+  }
+
+  body.admin-active .floating-actions {
+    bottom: 122px;
+  }
+
   .admin-bar {
     padding: 10px 12px;
   }
 
   .admin-bar-inner {
     gap: 8px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
   }
 
-  .admin-bar-inner .btn {
+  .admin-bar-actions {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .admin-bar-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
     font-size: 13px;
-    padding: 10px 14px;
+    padding: 9px 10px;
     min-height: 40px;
+  }
+
+  .admin-modal {
+    padding: 22px 18px;
+  }
+
+  .admin-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .admin-modal-actions .btn {
+    width: 100%;
+    justify-content: center;
   }
 
   /* --- Floating buttons (call/WA/+) adjust for admin bar --- */
@@ -1747,7 +1777,31 @@ p {
   opacity: 0;
 }
 
+.gallery-empty-state {
+  text-align: center;
+  color: #6b5a4a;
+  font-size: 15px;
+  padding: 36px 20px;
+  margin: 0 auto;
+  max-width: 480px;
+  background: var(--white);
+  border: 1px dashed rgba(138, 90, 47, 0.35);
+  border-radius: var(--radius-lg);
+}
+
+.gallery-empty-state[hidden] {
+  display: none;
+}
+
 /* --- ADMIN MODE STYLES --- */
+body.admin-active {
+  padding-bottom: 84px;
+}
+
+body.admin-active .floating-actions {
+  bottom: 88px;
+}
+
 .admin-bar {
   position: fixed;
   bottom: 0;
@@ -1765,19 +1819,53 @@ p {
 
 .admin-bar-inner {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px 16px;
   align-items: center;
+  justify-content: space-between;
   max-width: 1200px;
   width: 100%;
 }
 
+.admin-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.admin-bar-btn {
+  border-color: var(--white);
+  color: var(--white);
+  padding: 10px 16px;
+  min-height: 42px;
+  font-size: 14px;
+}
+
+.admin-bar-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--gold-soft);
+}
+
+.admin-bar-exit {
+  background: var(--error, #d32f2f);
+  border-color: var(--error, #d32f2f);
+  color: var(--white);
+}
+
+.admin-bar-exit:hover {
+  background: #b71c1c;
+  border-color: #b71c1c;
+}
+
 .admin-badge {
   background: var(--gold);
-  color: var(--dark);
+  color: var(--walnut-dark);
   font-weight: 700;
   padding: 4px 12px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .admin-delete-btn {
@@ -1829,14 +1917,19 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
+}
+.admin-modal-overlay.is-stacked {
+  z-index: 10004;
 }
 .admin-modal {
   background: var(--white);
-  padding: 30px;
+  padding: 28px;
   border-radius: var(--radius-lg);
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
   box-shadow: var(--shadow-lg);
 }
 .admin-modal-group {
@@ -1846,19 +1939,72 @@ p {
   display: block;
   font-weight: 600;
   margin-bottom: 6px;
-  color: var(--dark);
+  color: var(--walnut-dark);
+}
+.admin-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.admin-label-row label {
+  margin-bottom: 0;
+}
+.admin-link-btn {
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teak);
+  border-radius: var(--radius);
+  transition: background var(--transition), color var(--transition);
+}
+.admin-link-btn:hover {
+  background: var(--stone);
+  color: var(--walnut-dark);
 }
 .admin-modal-group input, .admin-modal-group select {
   width: 100%;
-  padding: 10px;
-  border: 1px solid var(--stone);
-  border-radius: 4px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--stone);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 16px;
+  background: var(--white);
+}
+.admin-modal-group input:focus, .admin-modal-group select:focus {
+  border-color: var(--teak);
+  outline: none;
+}
+.admin-field-hint {
+  font-family: var(--font-utility);
+  font-size: 12px;
+  color: #7c6b5a;
+  margin-top: 6px;
+}
+.admin-field-error {
+  font-size: 13px;
+  color: #c62828;
+  margin-top: 6px;
+  font-weight: 500;
+}
+.admin-field-error[hidden] {
+  display: none;
 }
 .admin-modal-actions {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   margin-top: 24px;
   justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.admin-modal-actions button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* Cropper Modal */
